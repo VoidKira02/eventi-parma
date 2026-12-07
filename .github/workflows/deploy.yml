@@ -24,6 +24,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+      # GitHub Pages fa tenere i file in cache 10 minuti: con la versione nel nome
+      # il browser non mescola mai la pagina nuova con app.js o style.css vecchi.
+      - name: Versione dei file
+        run: |
+          sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g" site/index.html
+          grep -q "?v=${GITHUB_SHA::7}" site/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
