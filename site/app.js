@@ -97,7 +97,19 @@
       if (!cur || cur.k !== k) { cur = { k, days: [], month: fmtMonth.format(g) }; parts.push(cur); }
       cur.days.push(g.getDate());
     }
-    return parts.map((p) => `${p.days.join(', ')} ${p.month}`).join(' · ');
+    // tre o più giorni di fila diventano "12–23"
+    const compatta = (days) => {
+      const out = [];
+      for (let i = 0; i < days.length;) {
+        let j = i;
+        while (j + 1 < days.length && days[j + 1] === days[j] + 1) j++;
+        if (j - i >= 2) out.push(`${days[i]}–${days[j]}`);
+        else for (let x = i; x <= j; x++) out.push(String(days[x]));
+        i = j + 1;
+      }
+      return out.join(', ');
+    };
+    return parts.map((p) => `${compatta(p.days)} ${p.month}`).join(' · ');
   }
   function dateLabel(e) {
     if (e._giorni && e._giorni.length > 1) {
@@ -110,7 +122,7 @@
   function timeLabel(e) {
     if (e.ora_inizio && e.ora_fine) return `${e.ora_inizio}–${e.ora_fine}`;
     if (e.ora_inizio) return `ore ${e.ora_inizio}`;
-    return 'negli orari del luogo';
+    return 'orario non indicato: controlla la fonte';
   }
   function dayHeader(d) {
     const t = oggi();
@@ -244,7 +256,7 @@
     if (mode === 'data') {
       when = e.ora_inizio
         ? `${esc(e.ora_inizio)}${e.ora_fine ? `<span class="to">–${esc(e.ora_fine)}</span>` : ''}`
-        : 'Tutto il giorno';
+        : 'Vedi orari';
     } else {
       const t = oggi();
       const giorno = sameDay(it.eff, t) ? 'Oggi' : sameDay(it.eff, addDays(t, 1)) ? 'Domani' : cap(fmtDay.format(it.eff));
