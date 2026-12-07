@@ -1,0 +1,26 @@
+# ============================================================
+#  FONTI DEGLI EVENTI
+#  Si modifica dal telefono: app GitHub → questo file → matita → "Commit changes".
+#  Il giro automatico successivo usa già la nuova lista.
+#  Per disattivare una fonte senza cancellarla, metti # all'inizio delle sue righe.
+# ============================================================
+
+area:
+  centro: { lat: 44.8015, lng: 10.3279 }   # Parma centro
+  raggio_km: 35                             # gli eventi più lontani vengono scartati
+
+# Siti web con pagine di eventi (calendari, agende, "cosa fare").
+siti:
+  # - nome: Esempio – agenda eventi
+  #   url: https://www.example.com/eventi
+
+# Account Instagram da controllare (nome senza @).
+#   post:   true  → legge i post nuovi
+#   storie: true  → legge le storie (dal tuo PC, quando è acceso)
+#   metodo: api     → account aziendale/creator, letto con l'API ufficiale Meta (gratis)
+#           browser → account personale, letto dal tuo Chrome insieme alle storie
+instagram:
+  # - account: nome_account
+  #   post: true
+  #   storie: true
+  #   metodo: api

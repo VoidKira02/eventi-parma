@@ -1,0 +1,5 @@
+# file temporari dei task di raccolta
+tmp/
+# segreti: non vanno mai nel repository
+.env
+*.token

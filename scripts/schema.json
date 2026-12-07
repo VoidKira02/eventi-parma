@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eventi-parma/evento",
+  "title": "Evento estratto da una fonte",
+  "description": "Formato di ogni evento nei file data/extracted/*.json (chiave \"eventi\"). merge.py aggiunge id, lat/lng mancanti e scrive site/data/events.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["titolo", "data_inizio", "luogo", "fonte", "affidabilita"],
+  "properties": {
+    "id": { "type": "string", "description": "Lo calcola merge.py; i task IA possono ometterlo." },
+    "titolo": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "descrizione": { "type": ["string", "null"], "maxLength": 400, "description": "Riassunto breve scritto con parole proprie, non copiato." },
+    "categoria": {
+      "type": "string",
+      "enum": ["musica", "cultura", "festa", "mercato", "sport", "famiglia", "nightlife", "enogastronomia", "altro"]
+    },
+    "prezzo": { "type": ["string", "null"], "maxLength": 40, "description": "Es. \"Gratis\", \"10 €\", \"Ingresso libero\". null se non indicato." },
+    "data_inizio": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "ora_inizio": { "type": ["string", "null"], "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+    "data_fine": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Solo per eventi su più giorni." },
+    "ora_fine": { "type": ["string", "null"], "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+    "luogo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nome", "comune"],
+      "properties": {
+        "nome": { "type": "string" },
+        "indirizzo": { "type": ["string", "null"] },
+        "comune": { "type": "string" },
+        "lat": { "type": ["number", "null"] },
+        "lng": { "type": ["number", "null"] }
+      }
+    },
+    "fonte": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "url"],
+      "properties": {
+        "tipo": { "type": "string", "enum": ["sito", "post", "storia"] },
+        "url": { "type": "string", "format": "uri" },
+        "account": { "type": ["string", "null"], "description": "Account Instagram senza @, se la fonte è Instagram." }
+      }
+    },
+    "affidabilita": {
+      "type": "string",
+      "enum": ["alta", "media", "bassa"],
+      "description": "alta = data, ora e luogo scritti chiaramente; media = qualcosa è dedotto; bassa = informazioni incerte (es. storia poco leggibile)."
+    }
+  }
+}
