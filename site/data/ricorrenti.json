@@ -1,0 +1,35 @@
+{
+  "descrizione": "Ingressi gratuiti che si ripetono. Il sito crea da solo le prossime date (fino a 4 mesi avanti). Regole disponibili: prima_domenica_del_mese.",
+  "ricorrenti": [
+    {
+      "id": "pilotta-domenica-gratis",
+      "titolo": "Pilotta gratis: Domenica al museo",
+      "descrizione": "Prima domenica del mese a ingresso gratuito al Complesso monumentale della Pilotta (Galleria Nazionale, Teatro Farnese, Museo Archeologico, Biblioteca Palatina, Museo Bodoni), con l'iniziativa nazionale «Domenica al museo». Il biglietto gratuito si ritira in biglietteria, non online. Nel 2026 l'orario è stato 9–19 con ultimo ingresso alle 18: controlla l'avviso del mese sul sito.",
+      "categoria": "cultura",
+      "per_chi": "giovani_adulti",
+      "prezzo": "Gratis",
+      "gratis": true,
+      "regola": "prima_domenica_del_mese",
+      "ora_inizio": "09:00",
+      "ora_fine": "19:00",
+      "luogo": { "nome": "Complesso monumentale della Pilotta", "indirizzo": "Piazzale della Pilotta 15", "comune": "Parma", "lat": 44.8037, "lng": 10.3262 },
+      "fonte": { "tipo": "sito", "url": "https://complessopilotta.it/", "account": null },
+      "affidabilita": "media"
+    },
+    {
+      "id": "torrechiara-domenica-gratis",
+      "titolo": "Castello di Torrechiara gratis: Domenica al museo",
+      "descrizione": "Prima domenica del mese a ingresso gratuito al Castello di Torrechiara, con l'iniziativa nazionale «Domenica al museo». Il biglietto gratuito si ritira in biglietteria. Nel 2026 l'orario è stato 11–17 con ultimo ingresso alle 16:30: controlla l'avviso del mese prima di andare.",
+      "categoria": "cultura",
+      "per_chi": "giovani_adulti",
+      "prezzo": "Gratis",
+      "gratis": true,
+      "regola": "prima_domenica_del_mese",
+      "ora_inizio": "11:00",
+      "ora_fine": "17:00",
+      "luogo": { "nome": "Castello di Torrechiara", "indirizzo": "Torrechiara", "comune": "Langhirano", "lat": 44.6567, "lng": 10.2783 },
+      "fonte": { "tipo": "sito", "url": "https://cultura.gov.it/evento/domenica-al-museo-6-dicembre-2026-castello-di-torrechiara", "account": null },
+      "affidabilita": "media"
+    }
+  ]
+}

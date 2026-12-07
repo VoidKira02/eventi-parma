@@ -9,18 +9,70 @@ area:
   centro: { lat: 44.8015, lng: 10.3279 }   # Parma centro
   raggio_km: 35                             # gli eventi più lontani vengono scartati
 
-# Siti web con pagine di eventi (calendari, agende, "cosa fare").
+# Chi deve trovare eventi sul sito.
+pubblico:
+  per: ragazzi e adulti
+  escludi:                # questi eventi non vengono inseriti
+    - eventi per bambini (laboratori, spettacoli, letture per bimbi)
+    - eventi per anziani (tombole, balli e gite per la terza età)
+  privilegia:             # da cercare con attenzione
+    - mercatini (anche di Natale) e fiere
+    - eventi gratuiti o finanziati dal Comune
+    - musei e castelli a ingresso gratuito (vedi site/data/ricorrenti.json)
+
+# Siti web con pagine di eventi.
 siti:
-  # - nome: Esempio – agenda eventi
-  #   url: https://www.example.com/eventi
+  - nome: Parma Welcome (informazioni turistiche ufficiali)
+    url: https://parmawelcome.it/evento/
+  - nome: Complesso monumentale della Pilotta – eventi e mostre
+    url: https://complessopilotta.it/eventi-e-mostre/
+  - nome: Visit Emilia – eventi (Parma, Piacenza, Reggio Emilia)
+    url: https://www.visitemilia.com/eventi
+  - nome: Comune di Parma – eventi
+    url: https://www.comune.parma.it/it/vivere-parma/eventi
+    nota: la pagina carica gli eventi con JavaScript, da verificare nella fase 2
+  # Bloccano la lettura automatica (verificato il 2026-12-07):
+  # - nome: ParmaToday – eventi          (risponde 403)
+  #   url: https://www.parmatoday.it/eventi/
+  # - nome: Castelli del Ducato          (risponde 401)
+  #   url: https://www.castellidelducato.it/
 
 # Account Instagram da controllare (nome senza @).
 #   post:   true  → legge i post nuovi
 #   storie: true  → legge le storie (dal tuo PC, quando è acceso)
 #   metodo: api     → account aziendale/creator, letto con l'API ufficiale Meta (gratis)
 #           browser → account personale, letto dal tuo Chrome insieme alle storie
+#   Il metodo di ogni account si verifica nella fase 3: chi non è aziendale/creator passa a "browser".
 instagram:
-  # - account: nome_account
-  #   post: true
-  #   storie: true
-  #   metodo: api
+  - account: flatmates.parma
+    post: true
+    storie: true
+    metodo: api
+  - account: parmamoods
+    post: true
+    storie: true
+    metodo: api
+  - account: vogliotornareneglianni.90
+    post: true
+    storie: true
+    metodo: api
+  - account: apericityevento
+    post: true
+    storie: true
+    metodo: api
+  - account: oggi.a.parma
+    post: true
+    storie: true
+    metodo: api
+  - account: sophiabonannoo
+    post: true
+    storie: true
+    metodo: api
+  - account: spotparma
+    post: true
+    storie: true
+    metodo: api
+  - account: zu.club.parma
+    post: true
+    storie: true
+    metodo: api

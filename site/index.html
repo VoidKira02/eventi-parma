@@ -4,70 +4,82 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Eventi Parma</title>
-  <meta name="description" content="Gli eventi nei dintorni di Parma, su mappa e in lista, aggiornati ogni giorno.">
-  <meta name="theme-color" content="#1d3b8f">
+  <meta name="description" content="Gli eventi nei dintorni di Parma per ragazzi e adulti, su mappa e in lista, aggiornati ogni giorno.">
+  <meta name="theme-color" content="#07080c">
+  <meta name="color-scheme" content="dark">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Eventi Parma">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-view="mappa">
   <header class="topbar">
     <div class="brand">
-      <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3-7 6.9 0 5.1 7 12.1 7 12.1s7-7 7-12.1c0-3.9-3.1-6.9-7-6.9zm0 9.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
-      <h1>Eventi Parma</h1>
+      <span class="logo" aria-hidden="true"></span>
+      <h1>eventi<span>/parma</span></h1>
       <span id="count" class="count" aria-live="polite"></span>
     </div>
-    <div class="chips" role="group" aria-label="Filtra per data">
+    <div class="chips" role="group" aria-label="Filtri">
+      <button type="button" class="chip chip-free" id="chip-free" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>Gratis
+      </button>
+      <span class="chip-sep" aria-hidden="true"></span>
       <button type="button" class="chip is-active" data-range="tutti" aria-pressed="true">Tutti</button>
       <button type="button" class="chip" data-range="oggi" aria-pressed="false">Oggi</button>
       <button type="button" class="chip" data-range="domani" aria-pressed="false">Domani</button>
       <button type="button" class="chip" data-range="weekend" aria-pressed="false">Weekend</button>
       <button type="button" class="chip" data-range="7giorni" aria-pressed="false">7 giorni</button>
-      <button type="button" class="chip chip-cal" data-range="custom" aria-pressed="false">
+      <button type="button" class="chip" data-range="custom" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm-2 7h14v10H5V9z"/></svg>
-        <span id="custom-label">Scegli date</span>
+        <span id="custom-label">Date</span>
       </button>
     </div>
     <div id="banner" class="banner" hidden></div>
   </header>
 
   <main>
-    <section id="view-mappa" class="view" aria-label="Mappa degli eventi">
+    <section id="view-mappa" class="view-map" aria-label="Mappa degli eventi">
       <div id="map"></div>
+      <p id="map-msg" class="map-msg" hidden></p>
       <button type="button" id="btn-locate" class="fab" aria-label="Mostra la mia posizione">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 3h-2.07A7 7 0 0 0 13 5.07V3h-2v2.07A7 7 0 0 0 5.07 11H3v2h2.07A7 7 0 0 0 11 18.93V21h2v-2.07A7 7 0 0 0 18.93 13H21v-2zm-9 6a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7.2 2.3L12.5 20 21 3z"/></svg>
       </button>
-      <p id="map-empty" class="map-empty" hidden>Nessun evento in queste date</p>
+      <div id="peek" class="peek" hidden></div>
     </section>
 
-    <section id="view-lista" class="view" aria-label="Lista degli eventi" hidden>
-      <div class="list-toolbar">
-        <span class="muted small">Ordina per</span>
-        <div class="segmented" role="group" aria-label="Ordina per">
-          <button type="button" data-sort="data" class="is-active" aria-pressed="true">Data</button>
-          <button type="button" data-sort="distanza" aria-pressed="false">Distanza</button>
+    <section id="view-lista" class="view-list" aria-label="Lista degli eventi" hidden>
+      <div class="list-inner">
+        <div class="list-toolbar">
+          <div class="segmented" role="group" aria-label="Ordina per">
+            <button type="button" data-sort="data" class="is-active" aria-pressed="true">Per data</button>
+            <button type="button" data-sort="distanza" aria-pressed="false">Più vicini</button>
+          </div>
         </div>
+        <p id="dist-note" class="dist-note" hidden></p>
+        <ul id="list" class="cards"></ul>
+        <div id="empty" class="empty" hidden>
+          <p>Nessun evento con questi filtri.</p>
+          <button type="button" class="link-btn" data-reset>Mostra tutti gli eventi</button>
+        </div>
+        <p id="updated" class="updated"></p>
       </div>
-      <p id="dist-note" class="dist-note" hidden></p>
-      <ul id="list" class="cards"></ul>
-      <p id="empty" class="empty" hidden>Nessun evento in queste date.<br><button type="button" class="link-btn" data-reset>Mostra tutti gli eventi</button></p>
-      <p id="updated" class="updated"></p>
     </section>
   </main>
 
-  <nav class="tabbar" aria-label="Modalità">
-    <button type="button" class="tab is-active" data-view="mappa" aria-pressed="true">
+  <nav class="dock" aria-label="Modalità">
+    <button type="button" class="dock-btn is-active" data-view="mappa" aria-pressed="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 9 2.4 3 4.6v17l6-2.2 6 2.1 6-2.2v-17l-6 2.2zM10 5l4 1.4v12.6L10 17.6V5z"/></svg>
       <span>Mappa</span>
     </button>
-    <button type="button" class="tab" data-view="lista" aria-pressed="false">
+    <button type="button" class="dock-btn" data-view="lista" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2v2H3V5zm4 0h14v2H7V5zm-4 6h2v2H3v-2zm4 0h14v2H7v-2zm-4 6h2v2H3v-2zm4 0h14v2H7v-2z"/></svg>
       <span>Lista</span>
     </button>
@@ -75,14 +87,15 @@
 
   <dialog id="date-dialog" class="sheet" aria-labelledby="date-title">
     <form method="dialog" class="sheet-body">
+      <div class="sheet-handle" aria-hidden="true"></div>
       <h2 id="date-title">Scegli le date</h2>
       <div class="date-fields">
         <label>Dal<input type="date" id="date-from" required></label>
         <label>Al<input type="date" id="date-to"></label>
       </div>
-      <p class="muted small">Lascia vuoto "Al" per un solo giorno.</p>
+      <p class="hint">Lascia vuoto "Al" per un solo giorno.</p>
       <div class="sheet-actions">
-        <button type="submit" value="cancel" class="btn btn-secondary" formnovalidate>Annulla</button>
+        <button type="submit" value="cancel" class="btn btn-ghost" formnovalidate>Annulla</button>
         <button type="submit" value="ok" class="btn btn-primary">Applica</button>
       </div>
     </form>
@@ -92,8 +105,7 @@
     <div class="sheet-body" id="event-body"></div>
   </dialog>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
